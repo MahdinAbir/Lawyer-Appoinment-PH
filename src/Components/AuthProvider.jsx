@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
 import { toast } from 'react-toastify';
 
 const AuthProvider = ({ children }) => {
-  const [bookings, setBookings] = useState([]);
+  const [bookings, setBookings] = useState(() => {
+    const stored = localStorage.getItem("bookings");
+    return stored ? JSON.parse(stored) : [];
+  });
 
-  // ✅ Add Booking
+  // Save to localStorage whenever bookings change
+  useEffect(() => {
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+  }, [bookings]);
+
   const addBooking = (lawyer) => {
     const alreadyBooked = bookings.some((b) => b.id === lawyer.id);
 
@@ -14,20 +21,18 @@ const AuthProvider = ({ children }) => {
         position: "top-center",
         autoClose: 3000,
       });
-      return false; // indicate failure
+      return false;
     }
 
     setBookings((prev) => [...prev, lawyer]);
-
     toast.success(`Successfully booked ${lawyer.name}`, {
       position: "top-center",
       autoClose: 3000,
     });
 
-    return true; // indicate success
+    return true;
   };
 
-  // ✅ Cancel Booking
   const cancelBooking = (id) => {
     const canceledLawyer = bookings.find((l) => l.id === id);
     setBookings((prev) => prev.filter((l) => l.id !== id));
