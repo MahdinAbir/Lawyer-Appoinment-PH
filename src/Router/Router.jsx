@@ -8,6 +8,7 @@ import Lawyer from "../Components/Lawyer";
 import LawyerDetails from "../Components/lawyerDetails";
 import Banner from "../Components/Banner";
 import Bookings from "../Components/Bookings";
+import Blog from "../Components/Blog";
 
 export const router = createBrowserRouter([
   {
@@ -36,8 +37,8 @@ export const router = createBrowserRouter([
         },
         {
             
-            path: "/blog",
-            element: <Bookings></Bookings>
+            path: "/blogs",
+            element: <Blog></Blog>
         },
         {
             
