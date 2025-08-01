@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "image": "https://i.ibb.co/ZRf6Y39m/1.jpg",
+    "name": "Michael Carter",
+    "speciality": "Criminal Law",
+    "experience": "8 years",
+    "licenseNumber": "CR-1001",
+    "fee": 3000,
+    "availability": ["Monday", "Tuesday", "Thursday"]
+  },
+  {
+    "id": 2,
+    "image": "https://i.ibb.co/JRrHLvv6/2.jpg",
+    "name": "Sarah Mitchell",
+    "speciality": "Family Law",
+    "experience": "6 years",
+    "licenseNumber": "FL-1002",
+    "fee": 2500,
+    "availability": ["Tuesday", "Friday"]
+  },
+  {
+    "id": 3,
+    "image": "https://i.ibb.co/hQVJj10/3.jpg",
+    "name": "David Blake",
+    "speciality": "Corporate Law",
+    "experience": "12 years",
+    "licenseNumber": "CL-1003",
+    "fee": 4000,
+    "availability": ["Monday", "Wednesday", "Friday"]
+  },
+  {
+    "id": 4,
+    "image": "https://i.ibb.co/Pv9hfFfX/4.jpg",
+    "name": "James Walker",
+    "speciality": "Labor Law",
+    "experience": "7 years",
+    "licenseNumber": "LL-1004",
+    "fee": 2800,
+    "availability": ["Wednesday", "Thursday"]
+  },
+  {
+    "id": 5,
+    "image": "https://i.ibb.co/XZKp3FnJ/5.jpg",
+    "name": "Anthony Reed",
+    "speciality": "Property Law",
+    "experience": "5 years",
+    "licenseNumber": "PL-1005",
+    "fee": 2600,
+    "availability": ["Monday", "Thursday", "Saturday"]
+  },
+  {
+    "id": 6,
+    "image": "https://i.ibb.co/zHJ0gjPk/6.jpg",
+    "name": "Christopher Hughes",
+    "speciality": "Tax Law",
+    "experience": "9 years",
+    "licenseNumber": "TL-1006",
+    "fee": 3500,
+    "availability": ["Tuesday", "Friday"]
+  },
+  {
+    "id": 7,
+    "image": "https://i.ibb.co/TMC6QYzw/7.jpg",
+    "name": "Daniel Bennett",
+    "speciality": "Immigration Law",
+    "experience": "4 years",
+    "licenseNumber": "IL-1007",
+    "fee": 2200,
+    "availability": ["Wednesday", "Saturday"]
+  },
+  {
+    "id": 8,
+    "image": "https://i.ibb.co/PzvtGtHf/8.jpg",
+    "name": "William Foster",
+    "speciality": "Environmental Law",
+    "experience": "11 years",
+    "licenseNumber": "EL-1008",
+    "fee": 3800,
+    "availability": ["Monday", "Tuesday", "Friday"]
+  },
+  {
+    "id": 9,
+    "image": "https://i.ibb.co/BVmZqN7F/9.jpg",
+    "name": "John Harrison",
+    "speciality": "Intellectual Property",
+    "experience": "6 years",
+    "licenseNumber": "IP-1009",
+    "fee": 3200,
+    "availability": ["Thursday", "Saturday"]
+  },
+  {
+    "id": 10,
+    "image": "https://i.ibb.co/R54hJC5/10.jpg",
+    "name": "Robert Andrews",
+    "speciality": "Banking & Finance Law",
+    "experience": "10 years",
+    "licenseNumber": "BF-1010",
+    "fee": 4100,
+    "availability": ["Monday", "Wednesday"]
+  },
+  {
+    "id": 11,
+    "image": "https://i.ibb.co/X0PvMdv/11.jpg",
+    "name": "Jennifer Blake",
+    "speciality": "Media & Entertainment Law",
+    "experience": "7 years",
+    "licenseNumber": "ME-1011",
+    "fee": 3400,
+    "availability": ["Tuesday", "Friday", "Saturday"]
+  },
+  {
+    "id": 12,
+    "image": "https://i.ibb.co/v6zbSD1K/12.jpg",
+    "name": "Thomas Grant",
+    "speciality": "Real Estate Law",
+    "experience": "8 years",
+    "licenseNumber": "RE-1012",
+    "fee": 2900,
+    "availability": ["Wednesday", "Thursday"]
+  }
+]
