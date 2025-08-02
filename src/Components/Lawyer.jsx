@@ -66,7 +66,7 @@ const Lawyer = () => {
               </p>
 
               <NavLink
-                to={`/lawyerdetails/${lawyer.id}`}
+                to={`/lawyerdetails/${lawyer.licenseNumber}`}
                 className="mt-5 px-4 py-1 border border-blue-300 text-blue-600 rounded-full hover:bg-blue-200 cursor-pointer transition"
               >
                 View Details

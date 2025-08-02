@@ -9,9 +9,14 @@ import LawyerDetails from "../Components/lawyerDetails";
 import Banner from "../Components/Banner";
 import Bookings from "../Components/Bookings";
 import Blog from "../Components/Blog";
+import Error from "../Components/Error";
 
 export const router = createBrowserRouter([
   {
+
+
+
+    
     path: "/",
     Component:App,
     children:[
@@ -48,5 +53,13 @@ export const router = createBrowserRouter([
 
 
     ]
+
+
+
+  },
+
+  {
+    path: "/*",
+    element: <Error></Error>
   },
 ]);

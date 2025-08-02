@@ -12,7 +12,7 @@ const LawyerDetails = () => {
   const { addBooking } = useContext(AuthContext);
 
   const lawyers = use(lawyerPromise);
-  const lawyer = lawyers.find((l) => l.id == id);
+  const lawyer = lawyers.find((l) => l.licenseNumber == id);
 
 const handleBooking = () => {
   const success = addBooking(lawyer);
@@ -24,8 +24,30 @@ const handleBooking = () => {
 
 
 
+  // if (!lawyer) {
+  //   return <div className="text-center py-10 text-lg text-red-500">Lawyer not found</div>;
+  // }
+
+    // Show custom error message if ID is invalid
   if (!lawyer) {
-    return <div className="text-center py-10 text-lg text-red-500">Lawyer not found</div>;
+    return (
+      <div className="min-h-screen flex flex-col justify-center items-center text-center px-4">
+        <h1 className="text-3xl font-bold text-red-600 mb-4">No Lawyer Found</h1>
+        <p className="text-lg text-gray-700"> No lawyer found wiht this license number.
+
+          <br />
+
+<span className="font-semibold">{id}</span>
+
+        </p>
+        <button
+          onClick={() => navigate("/")}
+          className="mt-6 px-6 cursor-pointer py-2 bg-green-500 text-white rounded hover:bg-green-700"
+        >
+          View All Lawyers
+        </button>
+      </div>
+    );
   }
 
   return (
