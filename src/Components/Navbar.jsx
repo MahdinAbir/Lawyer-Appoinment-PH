@@ -10,8 +10,9 @@ const Navbar = () => {
       <div className="flex justify-between items-center px-8 py-4">
         {/* Logo */}
         <div className="flex items-center gap-2 text-2xl font-bold text-gray-800">
-          <img className="max-h-10" src="../assets/logo.png" alt="" />
+          <img className="max-h-10" src="https://i.postimg.cc/NjKdfvpN/logo.png" alt="" />
           <h1>Law.BD</h1>
+          
         </div>
 
         {/* Nav Links */}

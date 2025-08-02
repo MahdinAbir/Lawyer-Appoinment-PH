@@ -10,6 +10,8 @@ import Banner from "../Components/Banner";
 import Bookings from "../Components/Bookings";
 import Blog from "../Components/Blog";
 import Error from "../Components/Error";
+import Navbar from "../Components/Navbar";
+import Success from "../Components/Success";
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +28,7 @@ export const router = createBrowserRouter([
             element: <div> 
                 <Banner></Banner>
                 <Lawyer></Lawyer>
+                <Success></Success>
 
                 
                  </div>
@@ -60,6 +63,9 @@ export const router = createBrowserRouter([
 
   {
     path: "/*",
-    element: <Error></Error>
+    element: <div> <Navbar> </Navbar>
+    <Error></Error>
+
+     </div>
   },
 ]);
