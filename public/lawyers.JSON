@@ -7,7 +7,7 @@
     "experience": "8 years",
     "licenseNumber": "CR-1001",
     "fee": 3000,
-    "availability": ["Monday", "Tuesday", "Thursday"]
+    "availability": ["Monday", "Tuesday", "Thursday","Saturday" ]
   },
   {
     "id": 2,
@@ -17,7 +17,7 @@
     "experience": "6 years",
     "licenseNumber": "FL-1002",
     "fee": 2500,
-    "availability": ["Tuesday", "Friday"]
+    "availability": ["Tuesday", "Friday" ,"Saturday"]
   },
   {
     "id": 3,
@@ -27,7 +27,7 @@
     "experience": "12 years",
     "licenseNumber": "CL-1003",
     "fee": 4000,
-    "availability": ["Monday", "Wednesday", "Friday"]
+    "availability": ["Monday", "Wednesday", "Friday" ,"Saturday"]
   },
   {
     "id": 4,

@@ -6,39 +6,31 @@ const lawyerPromise = fetch("/lawyers.JSON").then((res) => res.json());
 
 const LawyerDetails = () => {
   const { id } = useParams();
-
-
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const { addBooking } = useContext(AuthContext);
 
   const lawyers = use(lawyerPromise);
   const lawyer = lawyers.find((l) => l.licenseNumber == id);
 
-const handleBooking = () => {
-  const success = addBooking(lawyer);
-  if (success) {
-    navigate("/bookings");
-  }
-};
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  const isAvailableToday = lawyer?.availability.includes(today);
 
+  const handleBooking = () => {
+    const success = addBooking(lawyer);
+    if (success) {
+      navigate("/bookings");
+    }
+  };
 
-
-
-  // if (!lawyer) {
-  //   return <div className="text-center py-10 text-lg text-red-500">Lawyer not found</div>;
-  // }
-
-    // Show custom error message if ID is invalid
+  // Custom error page for invalid license number
   if (!lawyer) {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center text-center px-4">
         <h1 className="text-3xl font-bold text-red-600 mb-4">No Lawyer Found</h1>
-        <p className="text-lg text-gray-700"> No lawyer found wiht this license number.
-
+        <p className="text-lg text-gray-700">
+          No lawyer found with this license number.
           <br />
-
-<span className="font-semibold">{id}</span>
-
+          <span className="font-semibold">{id}</span>
         </p>
         <button
           onClick={() => navigate("/")}
@@ -56,9 +48,9 @@ const handleBooking = () => {
       <div className="bg-gray-100 rounded-xl p-6 text-center mb-8">
         <h1 className="text-2xl font-bold mb-2">Lawyer’s Profile Details</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
-         Get to know more about our legal experts and their professional background. 
-    Here you’ll find essential details about the lawyer’s qualifications, experience, 
-    availability, and consultation fees — everything you need to make an informed decision before booking an appointment.
+          Get to know more about our legal experts and their professional background. 
+          Here you’ll find essential details about the lawyer’s qualifications, experience, 
+          availability, and consultation fees — everything you need to make an informed decision before booking an appointment.
         </p>
       </div>
 
@@ -94,7 +86,7 @@ const handleBooking = () => {
           </div>
 
           <p className="mt-2 font-semibold">
-            Consultation Fee: <span className="text-green-600">Taka : {lawyer.fee}</span>
+            Consultation Fee: <span className="text-green-600">Taka: {lawyer.fee}</span>
           </p>
         </div>
       </div>
@@ -105,18 +97,32 @@ const handleBooking = () => {
 
         <div className="flex justify-between items-center">
           <p className="text-gray-700 font-medium">Availability</p>
-          <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
-            Lawyer Available Today
-          </span>
+          {isAvailableToday ? (
+            <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+              Lawyer Available Today
+            </span>
+          ) : (
+            <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+              Lawyer is Unavailable Today
+            </span>
+          )}
         </div>
 
         <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded-md text-sm">
-          ⚠️ Due to high patient volume, we are currently accepting appointments for today only. 
+          ⚠️ Due to high client volume, we are currently accepting appointments for today only. 
           We appreciate your understanding and cooperation.
         </div>
 
         <div className="text-center">
-          <button onClick={handleBooking} className="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition">
+          <button
+            onClick={handleBooking}
+            disabled={!isAvailableToday}
+            className={`px-6 py-3 rounded-full font-semibold transition ${
+              isAvailableToday
+                ? "bg-green-600 text-white hover:bg-green-700"
+                : "bg-gray-300 text-gray-600 cursor-not-allowed"
+            }`}
+          >
             Book Appointment Now
           </button>
         </div>
