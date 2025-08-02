@@ -1,16 +1,33 @@
 import React, { useContext } from "react";
-
 import { Link } from "react-router";
 import {
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell
+  CartesianGrid,
+  LabelList,
 } from "recharts";
 import { AuthContext } from "./AuthContext";
+
+const colors = ["#4ade80", "#22c55e", "#16a34a", "#a3e635", "#84cc16", "#65a30d"];
+
+const getPath = (x, y, width, height) => {
+  return `M${x},${y + height}
+    C${x + width / 3},${y + height} ${x + width / 2},${y + height / 3}
+    ${x + width / 2},${y}
+    C${x + width / 2},${y + height / 3} ${x + (2 * width) / 3},${y + height}
+    ${x + width},${y + height}
+    Z`;
+};
+
+const TriangleBar = (props) => {
+  const { fill, x, y, width, height } = props;
+  return <path d={getPath(x, y, width, height)} stroke="none" fill={fill} />;
+};
 
 const Bookings = () => {
   const { bookings, cancelBooking } = useContext(AuthContext);
@@ -18,27 +35,8 @@ const Bookings = () => {
   // Prepare chart data
   const chartData = bookings.map((lawyer) => ({
     name: lawyer.name,
-    fee: parseInt(lawyer.fee),
+    fee: parseInt(lawyer.fee, 10) || 0,
   }));
-
-  // Custom bar shape
-  const CustomBar = (props) => {
-    const { x, y, width, height, fill } = props;
-    const radius = 10;
-    return (
-      <g>
-        <rect
-          x={x}
-          y={y}
-          width={width}
-          height={height}
-          rx={radius}
-          ry={radius}
-          fill={fill}
-        />
-      </g>
-    );
-  };
 
   return (
     <div className="max-w-4xl mx-auto p-6">
@@ -51,7 +49,7 @@ const Bookings = () => {
             to="/"
             className="inline-block bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition"
           >
-            Book an Appoinment
+            Book an Appointment
           </Link>
         </div>
       ) : (
@@ -60,13 +58,25 @@ const Bookings = () => {
           <div className="bg-white p-6 rounded-xl shadow mb-8">
             <h3 className="text-lg font-semibold mb-4 text-center">Lawyer Fees (Taka)</h3>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={chartData}>
+              <BarChart
+                data={chartData}
+                margin={{
+                  top: 20,
+                  right: 30,
+                  left: 20,
+                  bottom: 5,
+                }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="fee" shape={<CustomBar />}>
+                <Bar dataKey="fee" shape={<TriangleBar />} label={{ position: "top" }}>
                   {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill="#4ade80" />
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={colors[index % colors.length]}
+                    />
                   ))}
                 </Bar>
               </BarChart>
