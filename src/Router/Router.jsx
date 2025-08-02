@@ -51,7 +51,7 @@ export const router = createBrowserRouter([
         {
             
             path: "/contact",
-            element: <Bookings></Bookings>
+            element: <Error></Error>
         }
 
 

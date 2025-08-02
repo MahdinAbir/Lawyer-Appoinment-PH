@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 
 const Error = () => {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#FFE1FF] text-[#DFD0B8]">
+    <div className="flex items-center justify-center min-h-screen bg-[#afa2af] text-[#DFD0B8]">
       <div className="bg-[#393E46] p-10 rounded-2xl shadow-lg text-center max-w-md w-full">
         <h1 className="text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#948979] to-[#6CA7EC]">
           404
